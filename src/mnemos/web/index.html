@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Mnemos</title>
+  <link rel="icon" href="/assets/live2d/whale/model/icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="scene">
+    <div class="frame">
+      <header class="topbar">
+        <div class="brand">
+          <span class="status-dot" id="statusDot"></span>
+          <span class="brand-name">Mnemos</span>
+          <span class="mode-badge" id="modeBadge">LOCAL</span>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="ttsButton" type="button" title="切换语音朗读" aria-label="切换语音朗读">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="speaker-icon"><path d="M4 9V15H8L13 19V5L8 9H4ZM16 8C18 10 18 14 16 16M18.5 5.5C22 9 22 15 18.5 18.5"/></svg>
+          </button>
+          <button class="icon-button" id="quietButton" type="button" title="切换安静模式" aria-label="切换安静模式">
+            <span class="icon-sun">◌</span>
+          </button>
+          <button class="icon-button" id="memoryButton" type="button" title="打开记忆" aria-label="打开记忆">
+            <span class="icon-lines">≡</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="stage" id="stage">
+        <div class="aura aura-one"></div>
+        <div class="aura aura-two"></div>
+        <div class="spark spark-a"></div>
+        <div class="spark spark-b"></div>
+        <div class="spark spark-c"></div>
+
+        <button class="creature-button" id="creatureButton" type="button" aria-label="和 Mnemos 互动">
+          <div class="character" id="character" data-state="idle" data-emotion="neutral" data-motion="idle">
+            <svg class="creature-svg" viewBox="0 0 320 320" role="img" aria-label="发光的记忆精灵">
+              <defs>
+                <radialGradient id="bodyGrad" cx="50%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#f7ffff"/>
+                  <stop offset="38%" stop-color="#d9fbff"/>
+                  <stop offset="100%" stop-color="#77cfe8"/>
+                </radialGradient>
+                <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#d7ffff" stop-opacity=".95"/>
+                  <stop offset="100%" stop-color="#6dbce0" stop-opacity=".18"/>
+                </linearGradient>
+                <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+                  <feGaussianBlur stdDeviation="10" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <filter id="eyeGlow" x="-200%" y="-200%" width="500%" height="500%">
+                  <feGaussianBlur stdDeviation="3" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <g class="halo" filter="url(#softGlow)" opacity=".5">
+                <ellipse cx="160" cy="170" rx="112" ry="96" fill="#62d9ef" opacity=".12"/>
+              </g>
+
+              <g class="wings">
+                <path class="wing wing-left" d="M137 150 C82 95 35 112 55 172 C67 208 105 219 139 190 C118 174 113 159 137 150Z" fill="url(#wingGrad)" stroke="#d6fbff" stroke-opacity=".45" stroke-width="1.2"/>
+                <path class="wing wing-right" d="M183 150 C238 95 285 112 265 172 C253 208 215 219 181 190 C202 174 207 159 183 150Z" fill="url(#wingGrad)" stroke="#d6fbff" stroke-opacity=".45" stroke-width="1.2"/>
+                <path class="wing-vein" d="M111 141 C91 129 74 137 70 158" fill="none" stroke="#ecffff" stroke-opacity=".35" stroke-width="1"/>
+                <path class="wing-vein" d="M209 141 C229 129 246 137 250 158" fill="none" stroke="#ecffff" stroke-opacity=".35" stroke-width="1"/>
+              </g>
+
+              <g class="antennae" fill="none" stroke="#d9fbff" stroke-width="2" stroke-linecap="round" opacity=".85">
+                <path d="M145 108 C126 78 111 70 96 67"/>
+                <path d="M175 108 C194 78 209 70 224 67"/>
+                <circle cx="96" cy="67" r="4" fill="#d9fbff" stroke="none"/>
+                <circle cx="224" cy="67" r="4" fill="#d9fbff" stroke="none"/>
+              </g>
+
+              <g class="body-group" filter="url(#softGlow)">
+                <ellipse class="body" cx="160" cy="166" rx="54" ry="64" fill="url(#bodyGrad)"/>
+                <ellipse class="body-shine" cx="143" cy="137" rx="22" ry="17" fill="#ffffff" opacity=".32"/>
+              </g>
+
+              <g class="face">
+                <ellipse class="eye eye-left" cx="140" cy="162" rx="6" ry="10" fill="#173946" filter="url(#eyeGlow)"/>
+                <ellipse class="eye eye-right" cx="180" cy="162" rx="6" ry="10" fill="#173946" filter="url(#eyeGlow)"/>
+                <circle class="eye-light eye-light-left" cx="142" cy="158" r="2" fill="#ffffff" opacity=".85"/>
+                <circle class="eye-light eye-light-right" cx="182" cy="158" r="2" fill="#ffffff" opacity=".85"/>
+                <path class="mouth" d="M154 185 Q160 190 166 185" fill="none" stroke="#37606c" stroke-width="2.2" stroke-linecap="round"/>
+                <ellipse class="blush blush-left" cx="123" cy="185" rx="11" ry="5" fill="#ff9ab3" opacity="0"/>
+                <ellipse class="blush blush-right" cx="197" cy="185" rx="11" ry="5" fill="#ff9ab3" opacity="0"/>
+              </g>
+
+              <g class="arms" stroke="#b9f4ff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8">
+                <path d="M117 204 C106 213 105 221 112 229"/>
+                <path d="M203 204 C214 213 215 221 208 229"/>
+              </g>
+            </svg>
+          </div>
+          <canvas class="live2d-canvas" id="live2dCanvas" width="292" height="260" aria-label="Live2D 角色"></canvas>
+          <div class="shadow"></div>
+        </button>
+
+        <div class="state-caption">
+          <span id="stateLabel">安静待着</span>
+          <span class="caption-separator">·</span>
+          <span id="moodLabel">平静</span>
+        </div>
+        <div class="widget-hint" id="widgetHint">双击我聊天 · 拖动我移动位置</div>
+
+        <section class="dialogue" id="dialogue" aria-live="polite"></section>
+      </main>
+
+      <form class="composer" id="inputForm">
+        <button class="composer-close" id="inputCloseButton" type="button" aria-label="收起输入">×</button>
+        <label class="sr-only" for="messageInput">对 Mnemos 说</label>
+        <textarea id="messageInput" rows="1" maxlength="2000" placeholder="说点什么……" autocomplete="off"></textarea>
+        <button class="send-button" id="sendButton" type="submit" aria-label="发送">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12L20 4L14 20L11 13L4 12Z"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <aside class="drawer" id="memoryDrawer" aria-hidden="true">
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow">MEMORY</p>
+          <h2>她记得什么</h2>
+        </div>
+        <div class="drawer-head-actions">
+          <button class="text-button" id="maintenanceButton" type="button">维护</button>
+          <button class="text-button" id="consolidateButton" type="button">整理记忆</button>
+          <button class="icon-button" id="closeMemoryButton" type="button" aria-label="关闭记忆面板">×</button>
+        </div>
+      </div>
+      <div class="memory-summary" id="memorySummary">
+        <span>正在读取……</span>
+      </div>
+      <div class="profile-panel">
+        <div class="profile-panel-head">
+          <span>PROFILE SNAPSHOT</span>
+          <span id="profileVersion">v0</span>
+        </div>
+        <p id="profileSnapshot">正在整理当前画像……</p>
+      </div>
+      <div class="memory-controls">
+        <div class="api-key-setting">
+          <div class="api-key-head">
+            <span>DeepSeek API Key</span>
+            <small id="apiKeyStatus">读取中</small>
+          </div>
+          <div class="api-key-row">
+            <input id="apiKeyInput" type="password" maxlength="512" placeholder="sk-..." autocomplete="off" spellcheck="false">
+            <button class="text-button" id="apiKeySave" type="button">保存</button>
+            <button class="text-button" id="apiKeyClear" type="button">清除</button>
+          </div>
+          <p class="api-key-help">只保存在本机 `.env` 中，不会回传或显示明文。</p>
+        </div>
+        <label class="name-setting">
+          <span>她怎么称呼你</span>
+          <input id="userNameSetting" type="text" maxlength="32" placeholder="比如：小林">
+        </label>
+        <label>
+          <span>主动程度</span>
+          <select id="proactiveSelect">
+            <option value="quiet">安静</option>
+            <option value="balanced">平衡</option>
+            <option value="lively">活泼</option>
+          </select>
+        </label>
+        <label class="toggle-line">
+          <span>允许感知桌面应用</span>
+          <input type="checkbox" id="perceptionToggle">
+          <span class="toggle"></span>
+        </label>
+        <label class="toggle-line">
+          <span>读取文档/网站名称</span>
+          <input type="checkbox" id="perceptionTitleToggle">
+          <span class="toggle"></span>
+        </label>
+        <p class="perception-status" id="perceptionStatus">桌面感知已关闭</p>
+        <label class="toggle-line">
+          <span>允许她上网逛逛</span>
+          <input type="checkbox" id="contentLifeToggle">
+          <span class="toggle"></span>
+        </label>
+        <label class="toggle-line">
+          <span>语音朗读</span>
+          <input type="checkbox" id="ttsToggle">
+          <span class="toggle"></span>
+        </label>
+        <button class="text-button tts-preview" id="ttsPreviewButton" type="button">试听语音</button>
+      </div>
+      <div class="memory-list" id="memoryList"></div>
+      <div class="drawer-footer">
+        <p>她记住的是自己的画面、用户讲述的经历和共同经历。它们不会混在一起。</p>
+        <p class="model-credit">Live2D model: DS鲸鱼娘 · B站 @氵六青（11272072）</p>
+      </div>
+    </aside>
+
+    <div class="scrim" id="scrim"></div>
+
+    <section class="onboarding" id="onboarding" aria-hidden="true">
+      <div class="onboarding-card">
+        <p class="eyebrow">FIRST LIGHT</p>
+        <h1>先让我认识你</h1>
+        <p class="lede">不用介绍完整的人生。一个称呼就够了。</p>
+        <form id="onboardingForm">
+          <label class="field-label" for="userName">我该怎么称呼你？</label>
+          <input id="userName" name="name" maxlength="40" placeholder="例如：林" required>
+
+          <fieldset>
+            <legend>你希望我说话的方式</legend>
+            <div class="choice-row" data-choice="tone">
+              <button type="button" class="choice" data-value="balanced" data-selected="true">自然</button>
+              <button type="button" class="choice" data-value="gentle">温和</button>
+              <button type="button" class="choice" data-value="playful">活泼</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>你希望我多主动？</legend>
+            <div class="choice-row" data-choice="proactive_level">
+              <button type="button" class="choice" data-value="quiet">安静</button>
+              <button type="button" class="choice" data-value="balanced" data-selected="true">平衡</button>
+              <button type="button" class="choice" data-value="lively">活泼</button>
+            </div>
+          </fieldset>
+
+          <label class="consent-line">
+            <input type="checkbox" id="perceptionConsent">
+            <span class="checkmark"></span>
+            <span>允许我读取前台应用名，帮助理解你的工作语境。窗口标题默认不读取。</span>
+          </label>
+
+          <button class="primary-button" type="submit">让她醒来</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="memory-modal" id="memoryModal" aria-hidden="true">
+      <div class="memory-modal-card">
+        <div class="memory-modal-head">
+          <h3 id="memoryModalTitle">记忆详情</h3>
+          <button class="icon-button" id="memoryModalClose" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="memory-modal-body" id="memoryModalBody"></div>
+        <textarea id="memoryEditText" rows="5" placeholder="写下正确的版本……"></textarea>
+        <div class="memory-modal-actions">
+          <button class="text-button" id="memoryModalCancel" type="button">取消</button>
+          <button class="primary-button compact" id="memoryModalSave" type="button">保存纠正</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <script src="/vendor/pixi.min.js"></script>
+  <script src="/vendor/live2dcubismcore.min.js"></script>
+  <script src="/vendor/pixi-live2d-display-cubism4.min.js"></script>
+  <script src="/avatar.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

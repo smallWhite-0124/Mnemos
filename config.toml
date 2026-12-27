@@ -1,0 +1,55 @@
+[app]
+data_dir = "data"
+character_file = "character.yaml"
+log_level = "INFO"
+
+[server]
+host = "127.0.0.1"
+port = 8765
+
+[llm]
+mode = "auto"
+base_url = "https://api.deepseek.com/v1"
+model = "deepseek-chat"
+api_key_env = "DEEPSEEK_API_KEY"
+temperature = 0.8
+max_output_tokens = 700
+request_timeout_seconds = 40
+
+[memory]
+ambient_top_k = 3
+explicit_top_k = 10
+cold_top_k = 8
+profile_max_items = 20
+cold_archive_days = 365
+memory_mention_cooldown_turns = 4
+
+[presence]
+quiet_hours = ["23:30", "08:00"]
+proactive_level = "balanced"
+
+[ui]
+window_width = 430
+window_height = 680
+transparent = true
+on_top = true
+frameless = true
+
+[perception]
+enabled = false
+read_app_name = false
+read_window_title = false
+blocklist = ["KeePass", "1Password", "*银行*", "*密码*"]
+
+[embedding]
+enabled = true
+backend = "fastembed"
+model = "BAAI/bge-small-zh-v1.5"
+dim = 512
+query_prefix = "为这个句子生成表示以用于检索相关文章："
+cache_dir = "data/models/fastembed"
+hf_endpoint = "https://hf-mirror.com"
+[avatar]
+mode = "live2d"
+model_url = "/assets/live2d/whale/model/c_0120.model3.json"
+fallback = "svg"
